@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shopping Cart - ShopNow</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <div class="logo">ShopNow</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#products">Products</a></li>
+      <li><a href="cart.html">Cart</a></li>
+    </ul>
+  </nav>
+
+  <h1>Your Shopping Cart</h1>
+  <div id="cart-container"></div>
+
+  <script>
+    const cartContainer = document.getElementById('cart-container');
+
+    function loadCart() {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cartContainer.innerHTML = '';
+      if(cart.length === 0){
+        cartContainer.innerHTML = '<p id="empty-message">Your cart is empty. <a href="index.html#products">Go shopping!</a></p>';
+        return;
+      }
+      let total = 0;
+      cart.forEach((item, index) => {
+        total += item.price;
+        cartContainer.innerHTML += `
+          <div class="cart-item" data-index="${index}">
+            <img src="${item.image}?w=200" alt="${item.name}" />
+            <div class="cart-item-details">
+              <h3>${item.name}</h3>
+              <p>Price: $${item.price}</p>
+            </div>
+            <div class="cart-item-remove" onclick="removeItem(${index})" title="Remove item">&#10060;</div>
+          </div>
+        `;
+      });
+      cartContainer.innerHTML += `<div id="total">Total: $${total.toFixed(2)}</div>`;
+    }
+
+    function removeItem(index) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.splice(index, 1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      loadCart();
+    }
+
+    loadCart();
+  </script>
+</body>
+</html>

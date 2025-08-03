@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mini E-Commerce</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="overlay"></div>
+  <div id="popup">
+    <p id="popup-msg"></p>
+    <button onclick="closePopup()">OK</button>
+  </div>
+
+  <nav>
+    <div class="logo">ShopNow</div>
+    <ul>
+      <li onclick="scrollToSection('home')">Home</li>
+      <li onclick="scrollToSection('products')">Products</li>
+      <li><a href="cart.html" style="color: white; text-decoration: none;">Cart</a></li>
+    </ul>
+  </nav>
+
+  <section id="home" style="text-align:center;padding:3em;background:#e0f7fa">
+    <h1>Welcome to ShopNow!</h1>
+    <p>Discover the best products at amazing prices!</p>
+  </section>
+
+  <section id="products" class="container"></section>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
